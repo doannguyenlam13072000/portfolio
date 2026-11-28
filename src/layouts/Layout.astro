@@ -1,115 +1,114 @@
 ---
 import "../styles/global.css";
-import { socialLinks } from "../scripts/dummy";
+import Ambient from "../components/ui/Ambient.astro";
+import Navbar from "../components/navigation/Navbar.astro";
+import Footer from "../components/layout/Footer.astro";
+import { profile, site } from "../data/profile";
 
-const siteUrl = "https://portfolio.doannguyenlam.name.vn/";
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title = site.title, description = site.description } = Astro.props;
+const canonical = new URL(Astro.url.pathname, site.url).href;
+const image = new URL("/images/preview.jpeg", site.url).href;
 
 const personSchema = {
   "@context": "https://schema.org",
   "@type": "Person",
-  name: "Doan Nguyen Lam",
-  alternateName: "Lam Doan",
-  url: siteUrl,
-  jobTitle: "Software Engineer",
-  description: "Fullstack Developer specializing in Vue, React, Node.js, TypeScript, PostgreSQL.",
-  sameAs: socialLinks.map((link) => link.url),
-  knowsAbout: ["Vue.js", "React", "Node.js", "TypeScript", "PostgreSQL", "Fullstack Development", "Nuxt.js", "Laravel", "Spring Boot", "Docker", "AWS"],
-  image: `${siteUrl}images/preview.jpeg`,
+  name: profile.name,
+  alternateName: profile.preferredName,
+  url: site.url,
+  email: profile.email,
+  jobTitle: profile.role,
+  address: {
+    "@type": "PostalAddress",
+    addressCountry: "VN",
+  },
+  description,
+  sameAs: profile.socials.map((link) => link.url),
+  knowsAbout: [
+    "React",
+    "TypeScript",
+    "Vue.js",
+    "Next.js",
+    "Node.js",
+    "PostgreSQL",
+    "Nuxt.js",
+    "Laravel",
+    "Spring Boot",
+    "Docker",
+    "AWS",
+    "Micro Frontends",
+  ],
+  image,
 };
 
 const websiteSchema = {
   "@context": "https://schema.org",
   "@type": "WebSite",
-  name: "Lam Doan - Software Engineer",
-  description: "Portfolio of a Software Engineer specializing in Vue, React, Node.js, TypeScript, PostgreSQL.",
-  url: siteUrl,
+  name: `${profile.preferredName} — ${profile.role}`,
+  description,
+  url: site.url,
+  inLanguage: "en",
   author: {
     "@type": "Person",
-    name: "Doan Nguyen Lam",
-    jobTitle: "Software Engineer",
+    name: profile.name,
+    jobTitle: profile.role,
   },
-  publisher: {
-    "@type": "Person",
-    name: "Doan Nguyen Lam",
-  },
-  inLanguage: "en",
 };
 ---
 
 <!doctype html>
 <html lang="en">
   <head>
+    <script is:inline>
+      document.documentElement.classList.add("js");
+    </script>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" href="images/logo.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
-    <title>Doan Nguyen Lam | Software Engineer | Fullstack Developer Portfolio</title>
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta
+      name="keywords"
+      content="frontend engineer, fullstack developer, vue developer, react developer, node.js developer, typescript developer, portfolio, software engineer"
+    />
+    <meta name="author" content={profile.name} />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#F7F7F5" />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
-    <link rel="canonical" href="https://portfolio.doannguyenlam.name.vn/" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={image} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={`${profile.preferredName} Portfolio`} />
 
-    <!-- Meta tags for SEO -->
-    <meta name="description" content="Fullstack Developer specializing in Vue, React, Node.js, TypeScript, PostgreSQL. Explore my projects, experience, and skills." />
-    <meta name="keywords" content="fullstack developer, vue developer, react developer, node.js developer, typescript developer, portfolio, software engineer" />
-    <meta name="author" content="Doan Nguyen Lam" />
-    
-    <meta name="robots" content="index, follow">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={image} />
+    <meta name="twitter:url" content={canonical} />
+    <meta name="twitter:creator" content="@doannguyenlam" />
 
-    <!-- Meta tags for Open Graph -->
-    <meta property="og:title" content="Doan Nguyen Lam - Software Engineer">
-    <meta property="og:description" content="Portfolio of a Software Engineer specializing in Vue, React, Node.js, TypeScript, PostgreSQL">
-    <meta property="og:image" content="https://portfolio.doannguyenlam.name.vn/images/preview.jpeg">
-    <meta property="og:url" content="https://portfolio.doannguyenlam.name.vn/">
-    <meta property="og:type" content="website">
-    <meta property="og:site_name" content="Doan Nguyen Lam Portfolio">
-
-    <!-- Twitter Card -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Doan Nguyen Lam - Software Engineer">
-    <meta name="twitter:description" content="Portfolio of a Software Engineer specializing in Vue, React, Node.js, TypeScript, PostgreSQL">
-    <meta name="twitter:image" content="https://portfolio.doannguyenlam.name.vn/images/preview.jpeg">
-    <meta name="twitter:url" content="https://portfolio.doannguyenlam.name.vn/">
-    <meta name="twitter:creator" content="@doannguyenlam">
-
-    <!-- Meta tags for Google Search Console -->
     <meta name="google-site-verification" content="VHZoDbanalagWcf2z0THNALDceQfNAtkn4KFq7wICmg" />
 
-    <!-- Structured Data (JSON-LD) -->
     <script type="application/ld+json" set:html={JSON.stringify(personSchema)}></script>
     <script type="application/ld+json" set:html={JSON.stringify(websiteSchema)}></script>
   </head>
-  <body class="bg-background text-main font-sans">
-    <main class="mx-auto container space-y-16 px-4 md:px-8" id="main-content">
+  <body>
+    <Ambient />
+    <Navbar />
+    <main id="main">
       <slot />
     </main>
+    <Footer />
+    <script>
+      import "../scripts/site.ts";
+    </script>
   </body>
 </html>
-
-<style>
-  html {
-    scroll-behavior: smooth;
-  }
-
-  html,
-  body {
-    margin: 0;
-    padding: 0;
-    width: 100%;
-    height: 100%;
-    box-sizing: border-box;
-  }
-
-  body {
-    line-height: 1.5;
-    font-size: 16px;
-    font-weight: 400;
-    font-style: normal;
-    font-stretch: normal;
-    font-variant: normal;
-    font-optical-sizing: auto;
-  }
-</style>
-
-<!-- <script src="https://app.embed.im/sparkles.js" defer></script> -->
-<script src="https://app.embed.im/spark.js" defer></script>
-<!-- <script src="https://app.embed.im/snow.js" defer></script> -->

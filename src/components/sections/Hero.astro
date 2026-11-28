@@ -1,0 +1,67 @@
+---
+import Arrow from "../ui/Arrow.astro";
+import { hero, profile } from "../../data/profile";
+
+const words = hero.headline.split(" ");
+const { availability } = profile;
+---
+
+<section class="hero" id="top" data-section="top">
+  <div class="hero-glow" aria-hidden="true"></div>
+  <div class="shell hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow hero-enter" style="--d: 0.02s">
+        <span class="eyebrow-name">{profile.preferredName}</span>
+        <span aria-hidden="true">/</span>
+        <span>{hero.eyebrow}</span>
+      </p>
+      <h1 class="hero-title" aria-label={hero.headline}>
+        {
+          words.map((word, index) => (
+            <span class="hero-word" style={`--d:${0.08 + index * 0.045}s`}>
+              {word}
+            </span>
+          ))
+        }
+      </h1>
+      <p class="hero-lead hero-fade" style="--d: 0.42s">{hero.description}</p>
+      <p class="hero-role hero-fade" style="--d: 0.5s">{profile.role}</p>
+      <p class="hero-focus mono hero-fade" style="--d: 0.56s">{hero.focus.join(" · ")}</p>
+      <div class="hero-actions hero-fade" style="--d: 0.64s">
+        <a class="btn btn-primary" href="#work">
+          Explore my work
+          <Arrow />
+        </a>
+        <a class="btn" href={profile.resume.href} download>
+          Download CV
+        </a>
+      </div>
+      <p class="status hero-fade" style="--d: 0.74s">
+        <span class:list={["status-dot", { "is-on": availability.available }]} aria-hidden="true"></span>
+        <span>{availability.label}</span>
+        <span aria-hidden="true">·</span>
+        <span>{profile.location}</span>
+      </p>
+    </div>
+
+    <aside class="hero-panel hero-fade" style="--d: 0.18s" aria-label="Profile snapshot">
+      <div class="panel-orb" aria-hidden="true"></div>
+      <div class="hero-panel-inner">
+        <p class="mono" style="margin: 0; letter-spacing: 0.12em; text-transform: uppercase; font-size: 0.875rem; opacity: 0.78;">
+          {profile.location}
+        </p>
+        <p class="hero-figure">
+          {profile.years}
+          <span>Years of experience</span>
+        </p>
+        <p class="hero-panel-foot">{profile.role}</p>
+      </div>
+    </aside>
+  </div>
+  <div class="shell scroll-hint-wrap">
+    <a class="scroll-hint" href="#work">
+      <span>Scroll</span>
+      <span class="scroll-hint-line" aria-hidden="true"></span>
+    </a>
+  </div>
+</section>

@@ -1,0 +1,47 @@
+---
+import { navigation, profile } from "../../data/profile";
+---
+
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header" data-header>
+  <div class="shell header-bar">
+    <a class="wordmark" href="/#top">{profile.wordmark}</a>
+    <nav class="primary-nav" aria-label="Primary">
+      <ul>
+        {
+          navigation.map((item) => (
+            <li>
+              <a class="nav-link" href={item.href} data-nav>
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+    <button
+      class="nav-toggle"
+      type="button"
+      data-nav-toggle
+      aria-expanded="false"
+      aria-controls="mobile-nav"
+      aria-label="Open menu"
+    >
+      <span class="nav-toggle-bars" aria-hidden="true"></span>
+    </button>
+  </div>
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile">
+    <ul>
+      {
+        navigation.map((item, index) => (
+          <li>
+            <a href={item.href} data-nav>
+              {item.label}
+              <span>0{index + 1}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+</header>

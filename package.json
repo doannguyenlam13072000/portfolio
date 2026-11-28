@@ -11,6 +11,8 @@
   "dependencies": {
     "@astrojs/sitemap": "^3.7.0",
     "@astrojs/ts-plugin": "^1.10.6",
+    "@fontsource-variable/geist": "^5.3.0",
+    "@fontsource/jetbrains-mono": "^5.3.0",
     "@splinetool/loader": "^1.12.61",
     "@tailwindcss/vite": "^4.2.1",
     "astro": "^5.17.1",
@@ -21,5 +23,6 @@
   },
   "devDependencies": {
     "@types/three": "0.150.0"
-  }
+  },
+  "packageManager": "yarn@1.22.19+sha1.4ba7fc5c6e704fce2066ecbfb0b0d8976fe62447"
 }

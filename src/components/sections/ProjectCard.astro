@@ -1,0 +1,64 @@
+---
+import type { Experience } from "../../types/content";
+import Arrow from "../ui/Arrow.astro";
+
+interface Props {
+  project: Experience;
+  index: string;
+  className?: string;
+  delay?: string;
+}
+
+const { project, index, className = "project", delay = "0ms" } = Astro.props;
+const contribution = project.responsibilities[0];
+---
+
+<article class:list={[className, "reveal"]} style={`--delay: ${delay}`}>
+  <a class="project-link" href={`#${project.id}`}>
+    <div
+      class:list={[
+        "visual",
+        project.tone === "dark" ? "visual-dark" : "visual-light",
+        `motif-${project.motif ?? "rules"}`,
+      ]}
+    >
+      <div class="visual-scale" data-parallax aria-hidden="true">
+        <div class="motif-art"></div>
+        {project.letters && <p class="visual-letters">{project.letters}</p>}
+      </div>
+      <div class="visual-meta">
+        <span class="visual-index">{index}</span>
+        <span class="visual-kicker">{project.product}</span>
+      </div>
+    </div>
+    <div class="project-copy">
+      {project.subtitle && <p class="kicker">{project.subtitle}</p>}
+      <h3>{project.product}</h3>
+      <p class="project-summary">{project.summary ?? project.description}</p>
+      <dl class="meta-block">
+        <div>
+          <dt>Role</dt>
+          <dd>{project.position} · {project.company}</dd>
+        </div>
+        {
+          contribution && (
+            <div>
+              <dt>Contribution</dt>
+              <dd>{contribution}</dd>
+            </div>
+          )
+        }
+      </dl>
+      <ul class="tech-list" aria-label="Technologies">
+        {project.technologies.map((tech) => <li>{tech}</li>)}
+      </ul>
+      <p class="project-foot">
+        <span>{project.yearLabel ?? project.period}</span>
+        <span class="project-more">
+          View experience
+          <Arrow />
+        </span>
+      </p>
+    </div>
+  </a>
+</article>

@@ -1,0 +1,33 @@
+---
+import { dailyTools, skillGroups } from "../../data/skills";
+---
+
+<section class="section" id="engineering" data-section="engineering" aria-labelledby="engineering-title">
+  <div class="shell">
+    <header class="section-intro reveal">
+      <p class="section-index"><span>03</span> Engineering</p>
+      <div>
+        <h2 class="section-title" id="engineering-title">How the work gets built</h2>
+        <p class="section-lede">
+          A working set from production projects. Each engagement in the timeline lists the stack that was actually used.
+        </p>
+      </div>
+    </header>
+
+    <div class="skill-grid">
+      {
+        skillGroups.map((group, index) => (
+          <article class="skill-group reveal" style={`--delay: ${index * 70}ms`}>
+            <h3 class="skill-kicker">{group.title}</h3>
+            <ul class="skill-list">
+              {group.items.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          </article>
+        ))
+      }
+    </div>
+    <p class="tool-line mono">Also in daily use · {dailyTools.join(" · ")}</p>
+  </div>
+</section>
