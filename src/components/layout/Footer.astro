@@ -1,0 +1,24 @@
+---
+import { profile } from "../../data/profile";
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="shell footer-bar">
+    <p style="margin: 0">{profile.wordmark}</p>
+    <p style="margin: 0">© {year} {profile.preferredName}</p>
+    <ul class="footer-links">
+      {
+        profile.socials.map((item) => (
+          <li>
+            <a href={item.url} target="_blank" rel="noopener noreferrer">
+              {item.name}
+              <span class="sr-only">Opens in a new tab</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</footer>

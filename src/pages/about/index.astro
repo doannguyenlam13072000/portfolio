@@ -1,33 +1,17 @@
 ---
 import Layout from "../../layouts/Layout.astro";
-const title = "About Page";
-const identity = {
-  firstName: "Sarah",
-  country: "Canada",
-  occupation: "Technical Writer",
-  hobbies: ["photography", "birdwatching", "baseball"],
-};
-
-const skills = ["HTML", "CSS", "JavaScript", "React", "Astro", "Writing Docs"];
-
-const happy = true;
-const finished = false;
-const goal = 3;
+import { about, profile } from "../../data/profile";
 ---
 
-<Layout>
-  <h1>{title}</h1>
-  <p>
-    My name is {identity.firstName} and I live in {identity.country}. I am a {
-      identity.occupation
-    } and I love {identity.hobbies.join(", ")}.
-  </p>
-
-  <ul>
-    {skills.map((skill) => <li>{skill}</li>)}
-  </ul>
-
-  {happy && <p>I am happy</p>}
-  {finished && <p>I finished</p>}
-  {goal && <p>My goal is {goal}</p>}
+<Layout title={`About | ${profile.preferredName}`} description={about.paragraphs[0]}>
+  <article class="shell page-offset about-page">
+    <p class="eyebrow">
+      <span class="eyebrow-name">{profile.preferredName}</span>
+      <span aria-hidden="true">/</span>
+      <span>{profile.role}</span>
+    </p>
+    <h1>{about.title}</h1>
+    {about.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+    <p><a href="/#about">Back to the portfolio</a></p>
+  </article>
 </Layout>

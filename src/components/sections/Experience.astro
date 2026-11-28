@@ -1,0 +1,93 @@
+---
+import { experiences } from "../../data/experience";
+
+const first = experiences[0];
+const total = String(experiences.length).padStart(2, "0");
+---
+
+<section class="section" id="experience" data-section="experience" aria-labelledby="experience-title">
+  <div class="shell">
+    <header class="section-intro reveal">
+      <p class="section-index"><span>02</span> Experience</p>
+      <div>
+        <h2 class="section-title" id="experience-title">Career timeline</h2>
+        <p class="section-lede">
+          Ordered by start date. A few engagements ran in parallel, so the dates overlap on purpose.
+        </p>
+      </div>
+    </header>
+
+    <div class="exp-layout">
+      <aside class="exp-panel" aria-hidden="true">
+        <p class="panel-kicker">Now reading</p>
+        <p class="panel-index mono">
+          <span data-panel-index>01</span>
+          <span> / <span data-panel-total>{total}</span></span>
+        </p>
+        <p class="panel-title" data-panel-title>{first?.product}</p>
+        <p class="panel-role" data-panel-role>
+          {first ? `${first.position} · ${first.company}` : ""}
+        </p>
+        <p class="panel-period mono" data-panel-period>{first?.period}</p>
+      </aside>
+
+      <div class="exp-track" data-track>
+        <div class="exp-rail" aria-hidden="true"></div>
+        <svg class="exp-curve" data-curve preserveAspectRatio="none" aria-hidden="true">
+          <path class="exp-curve-base" data-curve-base></path>
+          <path class="exp-curve-draw" data-curve-draw></path>
+        </svg>
+        <ol class="exp-list">
+          {
+            experiences.map((item, index) => (
+              <li>
+                <article
+                  class:list={["exp", { "is-active": index === 0 }]}
+                  id={item.id}
+                  data-experience
+                  data-role={`${item.position} · ${item.company}`}
+                  data-period={item.period}
+                >
+                  <button
+                    type="button"
+                    class="exp-node"
+                    aria-label={`Show ${item.product}`}
+                    aria-current={index === 0 ? "true" : undefined}
+                  ></button>
+                  <div class="exp-main">
+                  <header class="exp-head">
+                    <p class="exp-period mono">{item.period}</p>
+                    <h3 class="exp-title">
+                      <button type="button" aria-current={index === 0 ? "true" : undefined}>
+                        {item.product}
+                      </button>
+                    </h3>
+                    <p class="exp-meta">
+                      {item.position} · {item.company}
+                    </p>
+                  </header>
+                  <div class="exp-body">
+                    {item.subtitle && <p class="exp-subtitle">{item.subtitle}</p>}
+                    <p>{item.description}</p>
+                    <p class="exp-label">Responsibilities</p>
+                    <ul class="responsibilities" aria-label="Responsibilities">
+                      {item.responsibilities.map((responsibility) => (
+                        <li>{responsibility}</li>
+                      ))}
+                    </ul>
+                    <ul class="tech-list" aria-label="Technologies">
+                      {item.technologies.map((tech) => (
+                        <li>{tech}</li>
+                      ))}
+                    </ul>
+                  </div>
+                  </div>
+                </article>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>

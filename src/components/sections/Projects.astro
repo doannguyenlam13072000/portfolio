@@ -1,0 +1,29 @@
+---
+import ProjectCard from "./ProjectCard.astro";
+import { featuredProjects } from "../../data/experience";
+
+const [lead, second, third, last] = featuredProjects;
+---
+
+<section class="section" id="work" data-section="work" aria-labelledby="work-title">
+  <div class="shell">
+    <header class="section-intro reveal">
+      <p class="section-index"><span>01</span> Work</p>
+      <div>
+        <h2 class="section-title" id="work-title">Selected work</h2>
+        <p class="section-lede">
+          Four products across commerce, hospitality, and healthcare. The timeline below keeps the full record.
+        </p>
+      </div>
+    </header>
+
+    <div class="work-list">
+      {lead && <ProjectCard project={lead} index="01" className="project project-lead" />}
+      <div class="project-split">
+        {second && <ProjectCard project={second} index="02" delay="80ms" />}
+        {third && <ProjectCard project={third} index="03" delay="140ms" />}
+      </div>
+      {last && <ProjectCard project={last} index="04" className="project project-wide" />}
+    </div>
+  </div>
+</section>

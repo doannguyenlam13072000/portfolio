@@ -1,0 +1,56 @@
+---
+import Arrow from "../ui/Arrow.astro";
+import { profile } from "../../data/profile";
+
+const links = [
+  {
+    label: "Email",
+    value: profile.email,
+    href: `mailto:${profile.email}`,
+    external: false,
+    download: false,
+  },
+  ...profile.socials
+    .filter((item) => item.name === "LinkedIn" || item.name === "GitHub")
+    .map((item) => ({
+      label: item.name,
+      value: item.handle,
+      href: item.url,
+      external: true,
+      download: false,
+    })),
+  {
+    label: profile.resume.label,
+    value: "Download PDF",
+    href: profile.resume.href,
+    external: false,
+    download: true,
+  },
+];
+---
+
+<section class="section" id="contact" data-section="contact" aria-labelledby="contact-title">
+  <div class="shell">
+    <p class="section-index reveal"><span>05</span> Contact</p>
+    <h2 class="contact-title reveal" id="contact-title">Have a product or engineering challenge in mind?</h2>
+    <p class="contact-lede reveal">The fastest way to reach me is email.</p>
+    <div class="contact-list">
+      {
+        links.map((link) => (
+          <a
+            class="contact-link reveal"
+            href={link.href}
+            download={link.download ? true : undefined}
+            target={link.external ? "_blank" : undefined}
+            rel={link.external ? "noopener noreferrer" : undefined}
+          >
+            <span class="contact-label">{link.label}</span>
+            <span class="contact-value">{link.value}</span>
+            {link.external && <span class="sr-only">Opens in a new tab</span>}
+            <Arrow />
+          </a>
+        ))
+      }
+    </div>
+  </div>
+</section>
